@@ -11,7 +11,7 @@
 #   1) git config --local core.hooksPath scripts/githooks
 #      → .git/hooks/ 대신 scripts/githooks/ 의 훅이 실행됨
 #   2) scripts/githooks/ 하위 파일에 실행 권한 부여
-#   3) gitleaks binary 설치 여부 확인 (경고만, 블록 안 함)
+#   3) gitleaks binary 설치 여부 확인 (없으면 훅이 커밋을 막으므로 설치 명령 안내)
 #
 # 왜 core.hooksPath 방식?
 #   - .git/hooks/ 는 clone 시 복제되지 않아 훅이 cross-machine 동기화 불가
@@ -44,9 +44,9 @@ echo ""
 if command -v gitleaks >/dev/null 2>&1; then
     echo "✅ gitleaks 감지: $(gitleaks version 2>&1 | head -1)"
 else
-    echo "⚠️  gitleaks 미설치. 다음 명령으로 설치:"
-    echo "      brew install gitleaks"
-    echo "   (hook 은 경고만 출력하고 커밋은 진행됨 — layer 1 방어가 꺼진 상태)"
+    echo "⚠️  gitleaks 미설치 — 설치하기 전에는 pre-commit 훅이 커밋을 막습니다. 다음 명령으로 설치:"
+    echo "      macOS:   brew install gitleaks"
+    echo "      Windows: winget install gitleaks.gitleaks"
 fi
 
 echo ""

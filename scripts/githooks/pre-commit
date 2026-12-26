@@ -16,10 +16,10 @@
 # 설계 의도:
 #   - 3-layer secret defense 의 layer 1 (로컬 커밋 시점 차단) 을 엔진 런타임
 #     의존 없이 순수 git + gitleaks 로 구현.
-#   - gitleaks 미설치 머신에서는 commit 을 막지 않고 경고만 출력. 머신 전환
-#     직후 brew install 누락이 전체 작업을 블록하지 않도록 함.
+#   - gitleaks 가 없으면 commit 을 막고 설치 명령을 안내한다. 경고만 내고 통과시키면
+#     검사가 꺼진 것을 아무도 모른다 (dotfiles #3971).
 #
-# gitleaks v8.18+ 기준:
+# gitleaks v8.19+ 기준:
 #   - `gitleaks git --staged` 가 권장. 이전 `gitleaks protect` 는 deprecated.
 #   - `--redact` 는 발견된 시크릿 값을 로그에서 가림 (화면 공유 시 2차 유출 방지).
 #   - `--no-banner` 는 CI-친화적 출력.
@@ -33,5 +33,8 @@ if command -v gitleaks >/dev/null 2>&1; then
         exit 1
     }
 else
-    echo "gitleaks 미설치 — brew install gitleaks 후 재시도 권장 (지금 커밋은 진행)"
+    echo "gitleaks 를 찾지 못해 커밋을 막았습니다. 설치한 뒤 다시 커밋하세요."
+    echo "  macOS:   brew install gitleaks"
+    echo "  Windows: winget install gitleaks.gitleaks   (설치 뒤 터미널을 새로 엽니다)"
+    exit 1
 fi
